@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>金辉老虎机</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%237a1d2d'/><text x='32' y='44' text-anchor='middle' font-size='36'>🎰</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;800;900&family=ZCOOL+QingKe+HuangYou&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"></div>
+    <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+    <main class="stage">
+      <header class="marquee">
+        <p class="eyebrow">免费娱乐 · 无需登录 · 非真实货币</p>
+        <h1>金辉老虎机</h1>
+        <p class="subtitle">三轴对齐即可赢取金币，轻松一点就能开玩</p>
+      </header>
+
+      <section class="cabinet" aria-label="老虎机">
+        <div class="cabinet-lights" aria-hidden="true"></div>
+        <div class="jackpot-bar">
+          <span>最高奖</span>
+          <strong id="jackpotValue">500</strong>
+          <span>金币</span>
+        </div>
+
+        <div class="reels-frame">
+          <div class="payline" aria-hidden="true"></div>
+          <div class="reels" id="reels">
+            <div class="reel" data-reel="0"><div class="reel-strip"></div></div>
+            <div class="reel" data-reel="1"><div class="reel-strip"></div></div>
+            <div class="reel" data-reel="2"><div class="reel-strip"></div></div>
+          </div>
+        </div>
+
+        <p class="status" id="status" role="status">选择下注后，点击「开始旋转」</p>
+
+        <div class="meters">
+          <div class="meter">
+            <span>余额</span>
+            <strong id="balanceValue">1000</strong>
+          </div>
+          <div class="meter">
+            <span>本局下注</span>
+            <strong id="betValue">10</strong>
+          </div>
+          <div class="meter">
+            <span>本局赢得</span>
+            <strong id="winValue">0</strong>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="bet-group" role="group" aria-label="选择下注">
+            <span class="control-label">下注</span>
+            <div class="bet-options" id="betOptions"></div>
+          </div>
+          <button class="spin-btn" id="spinBtn" type="button">开始旋转</button>
+          <button class="ghost-btn" id="resetBtn" type="button">重新开始</button>
+        </div>
+      </section>
+
+      <section class="paytable" aria-labelledby="paytableTitle">
+        <h2 id="paytableTitle">赔率表</h2>
+        <ul id="paytableList"></ul>
+        <p class="hint">中间金线为中奖线。三个相同图案按倍数派奖；任意两个樱桃也可获得 2 倍下注。</p>
+      </section>
+    </main>
+
+    <div class="overlay overlay-win hidden" id="winOverlay" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+      <div class="overlay-card win-card">
+        <p class="overlay-kicker" id="winKicker">恭喜中奖</p>
+        <h2 id="winTitle">大奖降临</h2>
+        <p class="overlay-amount" id="winAmount">+0</p>
+        <button class="spin-btn" id="winCloseBtn" type="button">继续游戏</button>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="brokeOverlay" role="dialog" aria-modal="true" aria-labelledby="brokeTitle">
+      <div class="overlay-card">
+        <p class="overlay-kicker">本局结束</p>
+        <h2 id="brokeTitle">金币用完了</h2>
+        <p>别担心，这只是娱乐小游戏。点击下方按钮即可重新领取金币。</p>
+        <button class="spin-btn" id="brokeResetBtn" type="button">重新领取 1000 金币</button>
+      </div>
+    </div>
+
+    <canvas id="coinCanvas" aria-hidden="true"></canvas>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

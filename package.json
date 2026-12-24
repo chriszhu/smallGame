@@ -1,0 +1,9 @@
+{
+  "name": "small-game",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/slot-engine.test.js",
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1"
+  }
+}
